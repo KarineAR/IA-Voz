@@ -1,31 +1,21 @@
 import gradio as gr
 from TTS.api import TTS
 
-# Carrega o modelo de texto para fala
-from TTS.api import TTS
-
-# Aceita automaticamente os termos da licença não-comercial
-tts = TTS(
-    tts = TTS(model_name="tts_models/multilingual/multi-dataset/xtts_v1"),
-
-    progress_bar=False,
-    gpu=False
-)
-tts.synthesizer.manager.output_path = "/home/user/.local/share/tts"
-tts.synthesizer.manager.ask_tos = lambda path=None: True  # <-- essa linha pula o prompt
-
+# Usa o modelo estável (sem termos de licença)
+tts = TTS(model_name="tts_models/en/jenny/jenny")
 
 def gerar_voz(texto):
-    # Gera o arquivo de voz
-    tts.tts_to_file(text=texto, file_path="voz.wav")
-    return "voz.wav"
+    saida = "voz_saida.wav"
+    tts.tts_to_file(text=texto, file_path=saida)
+    return saida
 
-interface = gr.Interface(
+app = gr.Interface(
     fn=gerar_voz,
-    inputs=gr.Textbox(label="Digite o que a IA deve falar:"),
-    outputs=gr.Audio(label="Voz gerada", type="filepath"),
-    title="Assistente de Voz Her 🎧",
-    description="Digite um texto e ouça a IA falar com voz natural (modelo XTTS)."
+    inputs=gr.Textbox(label="Digite o texto que a IA deve falar"),
+    outputs=gr.Audio(label="Voz Gerada", type="filepath"),
+    title="IA Voz - Estilo HER 🎧",
+    description="Escreva algo e ouça a voz natural gerada pela IA."
 )
 
-interface.launch()
+app.launch()
+
