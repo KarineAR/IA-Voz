@@ -2,7 +2,17 @@ import gradio as gr
 from TTS.api import TTS
 
 # Carrega o modelo de texto para fala
-tts = TTS(model_name="tts_models/multilingual/multi-dataset/xtts_v2")
+from TTS.api import TTS
+
+# Aceita automaticamente os termos da licença não-comercial
+tts = TTS(
+    model_name="tts_models/multilingual/multi-dataset/xtts_v2",
+    progress_bar=False,
+    gpu=False
+)
+tts.synthesizer.manager.output_path = "/home/user/.local/share/tts"
+tts.synthesizer.manager.ask_tos = lambda path=None: True  # <-- essa linha pula o prompt
+
 
 def gerar_voz(texto):
     # Gera o arquivo de voz
