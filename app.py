@@ -1,21 +1,12 @@
+import torch
+import tempfile
 import gradio as gr
 from TTS.api import TTS
 
-# Usa o modelo estável (sem termos de licença)
-tts = TTS(model_name="tts_models/en/jenny/jenny")
+# Seleciona CUDA se houver (acelera muito em GPU), senão CPU
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
-def gerar_voz(texto):
-    saida = "voz_saida.wav"
-    tts.tts_to_file(text=texto, file_path=saida)
-    return saida
-
-app = gr.Interface(
-    fn=gerar_voz,
-    inputs=gr.Textbox(label="Digite o texto que a IA deve falar"),
-    outputs=gr.Audio(label="Voz Gerada", type="filepath"),
-    title="IA Voz - Estilo HER 🎧",
-    description="Escreva algo e ouça a voz natural gerada pela IA."
-)
-
-app.launch()
+# Baixa e carrega o modelo (estável, sem termos restritivos)
+# Outras opções: "tts_models/multilingual/multi-dataset/your_tts" (voz própria),
+# "tts_models/en/ljspeech/tacotron_
 
