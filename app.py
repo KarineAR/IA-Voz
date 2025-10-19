@@ -6,7 +6,8 @@ from TTS.api import TTS
 
 # Aceita automaticamente os termos da licença não-comercial
 tts = TTS(
-    model_name="tts_models/multilingual/multi-dataset/xtts_v2",
+    tts = TTS(model_name="tts_models/multilingual/multi-dataset/xtts_v1")
+
     progress_bar=False,
     gpu=False
 )
