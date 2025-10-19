@@ -78,6 +78,6 @@ with gr.Blocks() as demo:
     btn.click(gerar_voz, inputs=txt, outputs=audio)
 
 if __name__ == "__main__":
-    # fila evita corrida ao gravar o .wav
-    demo.queue(concurrency_count=1).launch()
+    demo.launch()
+
 
